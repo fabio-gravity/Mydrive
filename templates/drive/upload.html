@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Uploader - MonDrive{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2>⬆️ Uploader un fichier</h2>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label>Fichier</label>
+            {{ form.fichier }}
+            <small style="color: #8b95a5; display: block; margin-top: 0.5rem;">
+                Images, vidéos, documents... jusqu'à 500 Mo
+            </small>
+        </div>
+        
+        <div class="form-group">
+            <label>Nom (optionnel)</label>
+            {{ form.nom }}
+        </div>
+        
+        <div class="form-group">
+            <label>Description (optionnelle)</label>
+            {{ form.description }}
+        </div>
+        
+        <div class="actions">
+            <button type="submit" class="btn">⬆️ Uploader</button>
+            <a href="{% url 'accueil' %}" class="btn btn-secondary">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

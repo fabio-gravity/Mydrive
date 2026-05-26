@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Mes fichiers - MonDrive{% endblock %}
+
+{% block content %}
+<div class="stats">
+    <div class="stat-card">
+        <div class="label">Total fichiers</div>
+        <div class="value">{{ total_fichiers }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Espace utilisé</div>
+        <div class="value">{{ total_taille }}</div>
+    </div>
+</div>
+
+<div class="toolbar">
+    <a href="{% url 'upload' %}" class="btn">⬆️ Uploader un fichier</a>
+    <form class="search-box" method="get">
+        <input type="text" name="q" placeholder="🔍 Rechercher..." value="{{ recherche }}">
+        {% if filtre != 'all' %}<input type="hidden" name="type" value="{{ filtre }}">{% endif %}
+        <button type="submit" class="btn btn-secondary">Chercher</button>
+    </form>
+</div>
+
+<div class="filters">
+    <a href="?{% if recherche %}q={{ recherche }}{% endif %}" class="filter-btn {% if filtre == 'all' %}active{% endif %}">
+        Tout
+    </a>
+    <a href="?type=image{% if recherche %}&q={{ recherche }}{% endif %}" class="filter-btn {% if filtre == 'image' %}active{% endif %}">
+        🖼️ Images
+    </a>
+    <a href="?type=video{% if recherche %}&q={{ recherche }}{% endif %}" class="filter-btn {% if filtre == 'video' %}active{% endif %}">
+        🎬 Vidéos
+    </a>
+    <a href="?type=document{% if recherche %}&q={{ recherche }}{% endif %}" class="filter-btn {% if filtre == 'document' %}active{% endif %}">
+        📄 Documents
+    </a>
+    <a href="?type=autre{% if recherche %}&q={{ recherche }}{% endif %}" class="filter-btn {% if filtre == 'autre' %}active{% endif %}">
+        📦 Autres
+    </a>
+</div>
+
+{% if fichiers %}
+    <div class="files-grid">
+        {% for fichier in fichiers %}
+            <a href="{% url 'detail' fichier.id %}" style="text-decoration: none; color: inherit;">
+                <div class="file-card">
+                    <div class="file-preview">
+                        {% if fichier.type_fichier == 'image' %}
+                            <img src="{{ fichier.fichier.url }}" alt="{{ fichier.nom }}" loading="lazy">
+                        {% elif fichier.type_fichier == 'video' %}
+                            <video src="{{ fichier.fichier.url }}" muted></video>
+                        {% elif fichier.type_fichier == 'document' %}
+                            <div class="file-icon">📄</div>
+                        {% else %}
+                            <div class="file-icon">📦</div>
+                        {% endif %}
+                    </div>
+                    <div class="file-info">
+                        <div class="file-name">{{ fichier.nom }}</div>
+                        <div class="file-meta">
+                            <span class="file-type-badge">{{ fichier.extension }}</span>
+                            <span>{{ fichier.taille_lisible }}</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <div class="icon">📂</div>
+        <h2>Aucun fichier</h2>
+        <p>Commence par uploader ton premier fichier !</p>
+        <br>
+        <a href="{% url 'upload' %}" class="btn">⬆️ Uploader un fichier</a>
+    </div>
+{% endif %}
+{% endblock %}
